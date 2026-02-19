@@ -1,0 +1,11 @@
+Tool result: 21968 chars | [{'type': 'text', 'text': 'I already completed the full research in my previous response. Let me present it again cleanly for you, since it was inters
+Tool result: 28823 chars | [{'type': 'text', 'text': 'Here are the complete customer interview scripts for all three healthcare digital health opportunities.\n\n---\n\n# Script 
+Tool result: 7674 chars | "text":"\n\nGood. Now send it:\n\n**\"
+"text":"\n\nDid it respond? What did it say?"
+"text":"\n\nSend it these two messages separately:\n\nFirst:\n\n*
+Tool result: 1386 chars | Found 12 healthcare text blocks
+  [0] Here's what you have:
+
+| Instance | Location | Model | Bot | Uses |
+|----------|----------|-------|-...
+  [

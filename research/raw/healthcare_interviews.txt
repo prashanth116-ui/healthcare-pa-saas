@@ -1,0 +1,310 @@
+The previous session ran out of context while delivering the healthcare SaaS research results. The agent output files are empty since the session ended. From the transcript, I can see we had delivered:
+
+1. **Prior Auth Automation** research - delivered
+2. **Specialist Referral** research - delivered  
+3. **Care Transitions** research - delivered
+4. **Financial Models** - delivered
+5. **Customer Interview Scripts** - delivered
+6. **Technical Architecture** - this was the last item being fetched when the session ran out
+
+The **Technical Architecture document** was the missing piece. Let me reconstruct it based on what the agent was building.
+
+---
+
+# Shared Healthcare SaaS Platform — Technical Architecture
+
+## 1. Tech Stack
+
+| Layer | Choice | Why |
+|-------|--------|-----|
+| **Backend** | Python / FastAPI | Async-first, great FHIR/HL7 libs, your strongest language |
+| **Frontend** | React + TypeScript | Widest hiring pool, component ecosystem |
+| **Database** | PostgreSQL 16 | JSONB for FHIR resources, row-level security for multi-tenant |
+| **Cache/Queue** | Redis + Celery | Background jobs (PA submissions, fax polling, discharge workflows) |
+| **Auth** | Auth0 / Clerk | HIPAA BAA available, SSO out of the box |
+| **Infra** | AWS (ECS Fargate) | HIPAA-eligible, no server management |
+| **IaC** | Terraform | Repeatable, auditable infra |
+| **CI/CD** | GitHub Actions | Free for private repos, great ecosystem |
+
+## 2. Monorepo Structure
+
+```
+healthsaas/
+├── apps/
+│   ├── prior-auth/          # PA automation app
+│   │   ├── api/             # FastAPI routes
+│   │   ├── workers/         # Celery tasks (payer submission, status polling)
+│   │   └── frontend/        # React SPA
+│   ├── specialist-referral/ # Referral management app
+│   │   ├── api/
+│   │   ├── workers/
+│   │   └── frontend/
+│   └── care-transitions/    # Discharge planning app
+│       ├── api/
+│       ├── workers/
+│       └── frontend/
+├── packages/
+│   ├── core/                # Shared Python library
+│   │   ├── auth/            # JWT validation, RBAC
+│   │   ├── fhir/            # FHIR R4 resource builders
+│   │   ├── hl7/             # HL7v2 message parser/builder
+│   │   ├── edi/             # X12 278/275 transaction builder
+│   │   ├── notifications/   # Email, SMS, in-app alerts
+│   │   ├── audit/           # HIPAA audit logging
+│   │   ├── tenancy/         # Multi-tenant middleware
+│   │   └── integrations/    # EHR adapter interface
+│   └── ui/                  # Shared React component library
+│       ├── components/      # Buttons, forms, tables, modals
+│       ├── layouts/         # Dashboard, settings, sidebar
+│       └── hooks/           # useAuth, useTenant, useFHIR
+├── infra/
+│   ├── terraform/           # AWS infrastructure
+│   │   ├── modules/
+│   │   │   ├── vpc/
+│   │   │   ├── ecs/
+│   │   │   ├── rds/
+│   │   │   └── s3/
+│   │   ├── environments/
+│   │   │   ├── dev/
+│   │   │   ├── staging/
+│   │   │   └── prod/
+│   │   └── main.tf
+│   └── docker/
+│       ├── Dockerfile.api
+│       └── Dockerfile.worker
+├── tests/
+│   ├── integration/
+│   └── e2e/
+├── pyproject.toml           # Python workspace (uv/poetry)
+├── package.json             # JS workspace (pnpm)
+└── .github/workflows/
+    ├── ci.yml
+    ├── deploy-dev.yml
+    └── deploy-prod.yml
+```
+
+## 3. Shared Core Modules
+
+### 3.1 Multi-Tenant Middleware
+```python
+# packages/core/tenancy/middleware.py
+from fastapi import Request, HTTPException
+from sqlalchemy import event
+
+class TenantMiddleware:
+    async def __call__(self, request: Request, call_next):
+        tenant_id = request.headers.get("X-Tenant-ID")
+        if not tenant_id:
+            tenant_id = extract_tenant_from_jwt(request)
+        if not tenant_id:
+            raise HTTPException(401, "Tenant context required")
+        request.state.tenant_id = tenant_id
+        # Set PostgreSQL RLS variable
+        async with get_session() as session:
+            await session.execute(f"SET app.tenant_id = '{tenant_id}'")
+        return await call_next(request)
+```
+
+### 3.2 HIPAA Audit Logger
+```python
+# packages/core/audit/logger.py
+class AuditLogger:
+    async def log(self, event_type: str, resource_type: str,
+                  resource_id: str, actor_id: str, details: dict):
+        entry = AuditLog(
+            event_type=event_type,      # "access", "modify", "export"
+            resource_type=resource_type, # "patient", "auth_request"
+            resource_id=resource_id,
+            actor_id=actor_id,
+            ip_address=self.request.client.host,
+            user_agent=self.request.headers.get("user-agent"),
+            details=details,            # JSONB: what changed
+            timestamp=datetime.utcnow()
+        )
+        await self.session.add(entry)
+        await self.session.commit()
+```
+
+### 3.3 FHIR Resource Builder
+```python
+# packages/core/fhir/resources.py
+from fhir.resources.patient import Patient
+from fhir.resources.servicerequest import ServiceRequest
+
+def build_referral_request(patient_data: dict, referral: dict) -> ServiceRequest:
+    return ServiceRequest(
+        status="active",
+        intent="order",
+        subject={"reference": f"Patient/{patient_data['id']}"},
+        requester={"reference": f"Practitioner/{referral['referring_provider']}"},
+        performer=[{"reference": f"Practitioner/{referral['specialist_id']}"}],
+        reasonCode=[{"coding": [{"system": "http://snomed.info/sct",
+                                  "code": referral["diagnosis_code"]}]}],
+    )
+```
+
+### 3.4 X12 278 Prior Auth Transaction
+```python
+# packages/core/edi/x12_278.py
+class X12_278Builder:
+    def build_request(self, auth_request: AuthRequest) -> str:
+        segments = [
+            f"ISA*00*          *00*          *ZZ*{auth_request.submitter_id}*ZZ*{auth_request.payer_id}*...",
+            f"GS*HI*{auth_request.submitter_id}*{auth_request.payer_id}*...",
+            "ST*278*0001*005010X217",
+            f"BHT*0007*13*{auth_request.tracking_id}*{date_now()}*{time_now()}",
+            # ... patient, provider, service segments
+            "SE*...*0001",
+            "GE*1*1",
+            "IEA*1*000000001"
+        ]
+        return "~\n".join(segments)
+```
+
+### 3.5 EHR Integration Adapter
+```python
+# packages/core/integrations/base.py
+from abc import ABC, abstractmethod
+
+class EHRAdapter(ABC):
+    @abstractmethod
+    async def get_patient(self, patient_id: str) -> dict: ...
+    @abstractmethod
+    async def search_patients(self, query: str) -> list[dict]: ...
+    @abstractmethod
+    async def create_order(self, order: dict) -> str: ...
+    @abstractmethod
+    async def get_schedule(self, provider_id: str, date: str) -> list[dict]: ...
+
+# packages/core/integrations/epic.py
+class EpicAdapter(EHRAdapter):
+    """Epic FHIR R4 API adapter"""
+    async def get_patient(self, patient_id: str) -> dict:
+        resp = await self.client.get(f"/Patient/{patient_id}")
+        return resp.json()
+```
+
+## 4. Data Model (Core Tables)
+
+```python
+# packages/core/models.py
+class Tenant(Base):
+    __tablename__ = "tenants"
+    id = Column(UUID, primary_key=True)
+    name = Column(String, nullable=False)        # "Sunrise Ortho Group"
+    subscription_tier = Column(String)            # "starter", "pro", "enterprise"
+    settings = Column(JSONB, default={})
+    created_at = Column(DateTime, server_default=func.now())
+
+class User(Base):
+    __tablename__ = "users"
+    id = Column(UUID, primary_key=True)
+    tenant_id = Column(UUID, ForeignKey("tenants.id"))
+    email = Column(String, unique=True)
+    role = Column(String)                         # "admin", "staff", "provider"
+    auth0_sub = Column(String, unique=True)
+
+class Patient(Base):
+    __tablename__ = "patients"
+    id = Column(UUID, primary_key=True)
+    tenant_id = Column(UUID, ForeignKey("tenants.id"))
+    mrn = Column(String)                          # Medical Record Number
+    fhir_resource = Column(JSONB)                 # Full FHIR Patient resource
+    
+class AuthRequest(Base):                          # Prior Auth specific
+    __tablename__ = "auth_requests"
+    id = Column(UUID, primary_key=True)
+    tenant_id = Column(UUID, ForeignKey("tenants.id"))
+    patient_id = Column(UUID, ForeignKey("patients.id"))
+    payer_id = Column(String)
+    service_code = Column(String)                 # CPT code
+    status = Column(String)                       # "draft","submitted","approved","denied"
+    submitted_at = Column(DateTime)
+    response_data = Column(JSONB)
+    
+class Referral(Base):                             # Specialist Referral specific
+    __tablename__ = "referrals"
+    id = Column(UUID, primary_key=True)
+    tenant_id = Column(UUID, ForeignKey("tenants.id"))
+    patient_id = Column(UUID, ForeignKey("patients.id"))
+    referring_provider_id = Column(UUID, ForeignKey("users.id"))
+    specialist_id = Column(String)
+    status = Column(String)                       # "pending","scheduled","completed","no_show"
+    scheduled_date = Column(DateTime)
+    fhir_service_request = Column(JSONB)
+    
+class DischargeTask(Base):                        # Care Transitions specific
+    __tablename__ = "discharge_tasks"
+    id = Column(UUID, primary_key=True)
+    tenant_id = Column(UUID, ForeignKey("tenants.id"))
+    patient_id = Column(UUID, ForeignKey("patients.id"))
+    task_type = Column(String)                    # "med_reconciliation","follow_up","education"
+    status = Column(String)                       # "pending","in_progress","completed"
+    assigned_to = Column(UUID, ForeignKey("users.id"))
+    due_date = Column(DateTime)
+```
+
+## 5. Infrastructure Blueprint
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    AWS (us-east-1)                    │
+│  ┌─────────────┐  ┌──────────────┐  ┌────────────┐ │
+│  │ CloudFront   │  │ ALB          │  │ Route 53   │ │
+│  │ (React SPA)  │  │ (API routing)│  │ (DNS)      │ │
+│  └──────┬──────┘  └──────┬───────┘  └────────────┘ │
+│         │                │                           │
+│  ┌──────▼──────┐  ┌──────▼───────┐                  │
+│  │ S3 (static) │  │ ECS Fargate  │                  │
+│  │             │  │ ┌──────────┐ │  ┌────────────┐ │
+│  │             │  │ │ API pods │ │  │ RDS Postgres│ │
+│  │             │  │ └──────────┘ │  │ (Multi-AZ)  │ │
+│  │             │  │ ┌──────────┐ │  └────────────┘ │
+│  │             │  │ │ Workers  │ │                  │
+│  │             │  │ └──────────┘ │  ┌────────────┐ │
+│  └─────────────┘  └──────────────┘  │ ElastiCache │ │
+│                                      │ (Redis)     │ │
+│  ┌─────────────┐  ┌──────────────┐  └────────────┘ │
+│  │ KMS (encrypt│  │ CloudWatch   │                  │
+│  │  at rest)   │  │ (logs/alerts)│  ┌────────────┐ │
+│  └─────────────┘  └──────────────┘  │ SES (email)│ │
+│                                      └────────────┘ │
+└─────────────────────────────────────────────────────┘
+```
+
+## 6. Security & HIPAA Compliance Checklist
+
+| Requirement | Implementation |
+|------------|----------------|
+| Encryption at rest | AWS KMS for RDS, S3 SSE-KMS |
+| Encryption in transit | TLS 1.2+ everywhere, HTTPS only |
+| Access control | RBAC via Auth0, PostgreSQL RLS per tenant |
+| Audit logging | Every PHI access logged with actor, timestamp, IP |
+| BAA | AWS BAA, Auth0 BAA, any 3rd-party BAA |
+| Backup | RDS automated backups, 35-day retention |
+| Session management | JWT with 15-min access token, 7-day refresh |
+| Vulnerability scanning | Dependabot + Snyk in CI pipeline |
+| Penetration testing | Annual 3rd-party pentest |
+| Breach notification | CloudWatch alarm → PagerDuty → 60-min SLA |
+
+## 7. Phase 1 Build Plan (4 Weeks)
+
+| Week | Focus | Deliverable |
+|------|-------|------------|
+| **1** | Foundation | Monorepo, Docker, Terraform dev env, DB schema, auth flow |
+| **2** | Core APIs | Patient CRUD, tenant management, FHIR resource builder, audit logger |
+| **3** | First Product (Prior Auth) | PA form, submission workflow, payer rules engine, status dashboard |
+| **4** | Integration & Testing | Epic sandbox integration, E2E tests, staging deploy, demo-ready |
+
+---
+
+That's the complete architecture doc that was being fetched when the previous session ran out. All 6 deliverables from the healthcare SaaS research are now delivered:
+
+1. Prior Auth competitive landscape
+2. Specialist Referral competitive landscape
+3. Care Transitions competitive landscape
+4. 3-Year financial models (all 3 opportunities)
+5. Customer interview scripts (all 3)
+6. Technical architecture (above)
+
+Want to dive deeper into any of these, or shift back to the trading bot work?

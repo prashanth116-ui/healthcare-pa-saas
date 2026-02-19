@@ -1,0 +1,241 @@
+I already completed the full research in my previous response. Let me present it again cleanly for you, since it was interspersed with tool calls. Here is the complete report:
+
+---
+
+# Care Transitions / Hospital Discharge Digital Health: Competitive Landscape (2025-2026)
+
+---
+
+## 1. Key Players
+
+The care transitions / hospital discharge space has a mix of entrenched incumbents, well-funded growth-stage companies, and early-stage AI-native startups.
+
+### Tier 1: Incumbent Platforms (Dominant Market Share)
+
+**CarePort (WellSky)** -- The clear market leader. CarePort captures over 30% of transitions to post-acute care and operates the largest end-to-end care coordination network. Their network now spans 2,500 hospitals, ACOs, and physician practices alongside 130,000+ post-discharge providers, facilitating 54 million referrals annually. In 2024 alone, patient discharges through their platform grew 13% to 17 million patients. WellSky acquired CarePort from Allscripts to consolidate acute-to-post-acute coordination. CarePort's suite is EHR-agnostic and connects the discharge process with post-discharge care coordination, allowing providers and payers to track patients throughout their care journey.
+
+**Bamboo Health** (formerly Appriss Health + PatientPing) -- Provides real-time care intelligence and discharge notification solutions. Their nationwide interoperability network sends real-time alerts when patients transition across care settings, enabling timely follow-up regardless of the discharging facility's EHR system.
+
+**Qventus** -- The leading AI-native player focused on hospital operations and discharge. Raised a **$105M Series D in January 2025 at a $400M+ valuation** (led by KKR, with Bessemer, Northwestern Medicine, Allina Health participating). Qventus uses AI to predict optimal discharge timing as early as the first morning after admission and automates discharge planning workflows. They have **115+ hospital clients** including Northwestern Medicine, Banner Health, and ThedaCare, with 4x customer growth since 2022 and 120% net retention.
+
+### Tier 2: Patient Engagement / Digital Communication
+
+**CipherHealth** -- Patient-facing operating system covering the full care journey from pre-visit to post-discharge. Automates population and condition-specific outbound calls/texts, identifies patients likely to experience care barriers, and alerts care teams for immediate intervention. Focused heavily on post-discharge follow-up and readmission prevention.
+
+**Memora Health** -- Intelligent care enablement platform that automates patient touchpoints through SMS-based programs, handling symptom triage, treatment guidance, and educational information. Raised $80.6M total (Series B of $30M in April 2023 led by General Catalyst). **Acquired by Commure on December 20, 2024**, signaling consolidation in the space.
+
+### Tier 3: Care Coordination / Post-Acute Focused
+
+**Aidin** -- Discharge planning platform deployed at Emory Healthcare (10 hospitals) to optimize patient discharge and outcomes. Raised approximately $8.7M total across 4 rounds. Relatively small but growing footprint.
+
+**Dina Health** -- Transitions of care platform that increases patient throughput by quickly identifying network capacity and eliminating gaps in care. Focused on the provider-to-post-acute connection.
+
+**ThoroughCare** -- End-to-end Transitional Care Management (TCM) solution that tracks/reports hospital discharges, documents patient communication, and simplifies Medicare TCM billing requirements.
+
+**Olio Health** -- Raised $11M Series B (led by Fulcrum Equity Partners). Makes complex care more organized and coordinated across care settings.
+
+**Post Acute Analytics** -- Raised $43M with backing from Humana, Warburg Pincus, and Generator Ventures. Analytics-driven approach to post-acute care optimization.
+
+### Tier 4: Population Health / Value-Based Care
+
+**Navvis Health** -- Population health company (acquired by Surround Care in Oct 2022) serving 4M+ patients across 9 US markets. Partners with health systems like Tufts Medicine, Orlando Health, SSM Health. More of an operating partner model than a software product.
+
+**Innovaccer** -- Health data platform and care management suite with readmission prediction and care coordination capabilities.
+
+### Tier 5: New AI-Native Entrants
+
+**Casera** -- Emerged from PSL accelerator in December 2025 with $1M seed funding. Builds a "Case Manager Digital Agent" that operates inside existing communication channels, watching for context and triggering next steps (e.g., following up on pending prior authorizations, ensuring discharge tasks have owners). Tackles unnecessary length of stay driven by operational friction. Very early stage but interesting "agentic AI" approach.
+
+**Vital** -- Uses AI and user-centered design to distill 10-page discharge documents into single-page, multi-language, reading-level-appropriate summaries accessible on patient devices.
+
+### Tier 6: Adjacent / Partial Overlap
+
+**MorCare** -- Hospital discharge planning and quality management software module. Workflow-focused.
+
+**MedSetGO** -- AI-powered platform connecting hospitals with post-acute providers, synthesizing patient information and recommending optimal care partners.
+
+---
+
+## 2. Recent Funding
+
+| Company | Round | Amount | Date | Lead Investors | Valuation |
+|---------|-------|--------|------|----------------|-----------|
+| **Qventus** | Series D | $105M | Jan 2025 | KKR | $400M+ |
+| **Post Acute Analytics** | Growth | $43M | Sep 2025 | Humana, Warburg Pincus | Undisclosed |
+| **Memora Health** | Acquisition | N/A | Dec 2024 | Acquired by Commure | Undisclosed |
+| **Olio Health** | Series B | $11M | 2024 | Fulcrum Equity Partners | Undisclosed |
+| **Cascala Health** | Seed | $8.6M | Mid-2024 | Redesign Health, Flare Capital | Undisclosed |
+| **Casera** | Seed | $1M | Dec 2025 | PSL | Undisclosed |
+
+**Macro funding trends:** Digital health funding hit $14.2B in the US in 2025 (Q4 alone was $4.2B -- the highest since Q2 2022). Mega-rounds over $100M captured 42% of total funding. The average healthcare startup round grew to $26.1M in 2025 (up from $20.4M in 2024). However, early-stage funding remains constrained -- only 30 Series B raises were recorded through Q3 2025, compared to 60+ annually in prior years. Capital is concentrating on late-stage companies with proven EBITDA visibility and enterprise adoption.
+
+---
+
+## 3. Market Gaps
+
+### Gap 1: Reactive, Siloed Workflows
+Most existing solutions operate in silos. Care managers spend mornings logging into multiple systems to piece together discharge information. By the time they have a complete picture, the critical 48-hour post-discharge window is already closing. There is no single "pane of glass" that unifies discharge planning, post-acute referral, patient communication, and readmission risk monitoring.
+
+### Gap 2: Interoperability Remains Broken
+Despite FHIR adoption, 84% of hospitals that use FHIR APIs continue to struggle with seamless data exchange. Different EHR vendors support FHIR resources inconsistently, legacy systems store data in non-standard formats, and vendor lock-in makes cross-system coordination difficult. Discharge summaries still frequently fail to reach outpatient providers in time.
+
+### Gap 3: Social Determinants Are Ignored by Software
+Patients with limited family support, low health literacy, lack of transportation, and inability to afford medications are the highest readmission risks. Current predictive models have modest performance because they lack social determinant data, patient-reported outcomes, and wearable device inputs. No major platform comprehensively addresses SDOH-driven readmission risk at the point of discharge.
+
+### Gap 4: Safety-Net Hospitals Are Underserved
+Safety-net hospitals serving vulnerable populations are disproportionately penalized despite risk-adjusted metrics, yet they have the least budget for expensive enterprise platforms like CarePort or Qventus. There is a massive gap for affordable, targeted solutions for smaller and safety-net hospitals.
+
+### Gap 5: No AI-Native End-to-End Platform
+Qventus does AI for operational discharge timing. CipherHealth does automated follow-up. CarePort does referral matching. Memora does SMS engagement. But no single platform uses AI across the entire care transition arc: risk prediction at admission --> discharge planning automation --> post-acute matching --> patient engagement --> real-time readmission monitoring. The market is ripe for an integrated, AI-native platform.
+
+### Gap 6: Agentic Automation of Case Manager Workflows
+Casera's emergence validates that case managers still do enormous amounts of manual, repetitive coordination work (chasing prior authorizations, following up on referrals, ensuring task completion). This work is highly automatable with modern LLM-based agents but no scaled product exists yet.
+
+### Gap 7: Equity and Patient-Friendly Discharge
+Discharge instructions remain complex, jargon-heavy, and monolingual. Vital is tackling this but has not scaled. Multi-language, reading-level-appropriate, accessible discharge communication remains a whitespace opportunity.
+
+---
+
+## 4. Hospital Buying Behavior
+
+### Who Decides
+- **Chief Medical Officer (CMO)** and **VP of Quality** are the primary decision-makers for readmission reduction technology
+- **Chief Nursing Officer (CNO)** has strong influence, especially for workflow tools
+- **Chief Information Officer (CIO)** gates all technology purchases (EHR integration requirements)
+- **Care Management / Case Management Directors** are the end users and day-to-day champions
+- **CFO** approves based on ROI against readmission penalty costs
+
+### How They Buy
+1. **Pain-driven, not innovation-driven**: Hospitals buy when facing CMS penalties, poor quality scores, or operational bottlenecks (long length of stay). They are not early adopters of technology for its own sake.
+2. **Pilot-first**: Most hospitals want a 3-6 month pilot on 1-2 units before enterprise-wide deployment. They want proof it works in their specific environment.
+3. **EHR integration is non-negotiable**: Must integrate with Epic, Cerner/Oracle Health, or Meditech. Standalone tools that require separate logins face adoption death.
+4. **12-18 month sales cycles**: Enterprise hospital software typically takes 12-18 months from first meeting to contract signature. Academic medical centers can be even longer.
+5. **Committee-based decisions**: Purchasing typically involves a Value Analysis Committee or Technology Assessment Committee with representatives from clinical, IT, finance, and compliance.
+6. **ROI must be quantifiable**: Hospitals want to see dollar-for-dollar ROI against readmission penalties, length-of-stay reductions, and TCM billing revenue. The average hospital faces $760K+ in annual readmission-related costs.
+
+### Current "Solve" Approaches
+- **Manual case management**: Most hospitals still rely on nurses/social workers doing manual discharge coordination
+- **EHR-native tools**: Epic's Care Everywhere and discharge modules handle basic workflow but lack AI/automation
+- **Point solutions**: Patchwork of referral tools (CarePort), patient engagement (CipherHealth), and analytics (Innovaccer)
+- **Transitional Care Clinics**: Some health systems (especially VA) have built in-house programs with dedicated staff
+
+---
+
+## 5. Regulatory Tailwinds
+
+### CMS Hospital Readmission Reduction Program (HRRP) -- Penalties Increasing
+- In FY2026, **240 hospitals (8.1%)** face penalties of 1% or more -- up from 208 (7%) in 2025
+- This is the **first increase in penalties in five years**
+- Maximum penalty: **3% of total Medicare payments** per hospital
+- Partly driven by CMS reinstating pneumonia data (previously excluded during COVID)
+- **FY2027 will be even bigger**: CMS begins including Medicare Advantage enrollees (not just traditional Medicare) in readmission evaluations, dramatically expanding the denominator
+
+### CMS TEAM Model -- Mandatory Bundled Payments (Launched Jan 2026)
+- **Mandatory, 5-year episode-based payment model** running through December 31, 2030
+- Covers **188 geographic areas** across the US
+- Episodes: joint replacement, CABG, spinal fusion, hip/femur fracture, major bowel procedures
+- Hospitals are financially responsible for **30-day post-discharge costs** -- meaning poor care transitions directly hit their bottom line
+- Three risk tracks with increasing financial exposure (Track 1: upside only; Track 2: +/-5%; Track 3: +/-20%)
+- **This is the single biggest regulatory tailwind**: hospitals must now manage the full episode including post-acute care, creating massive demand for care transition tools
+
+### Value-Based Care Acceleration
+- CMS is pushing ACOs to assume **downside financial risk** faster (maximum 5 years in upside-only track)
+- BPCI Advanced ended December 2025, replaced by the more aggressive TEAM model
+- The Trump administration wants **more savings from ACO initiatives**, proposing reduced time in one-sided risk tracks
+- **ACO REACH** faces potential discontinuation, but the broader push toward risk-based payment continues regardless of political administration
+
+### Total Addressable Market
+- Hospital readmissions cost **$52.4 billion annually** in the US
+- **$25-45 billion** is estimated to be avoidable through better care coordination
+- Medicare alone spends **$26 billion annually** on readmissions
+- The average HRRP-eligible hospital faces **$760K+ in readmission-related costs** annually
+- 3.8 million 30-day readmissions occur annually at an average cost of $15,200 per readmission
+
+---
+
+## 6. MVP Scope: Getting the First Hospital Customer
+
+### Target Customer
+**Community hospitals with 150-400 beds facing CMS readmission penalties**, particularly safety-net hospitals that cannot afford CarePort/Qventus enterprise pricing but are getting penalized. There are 240+ hospitals paying 1%+ penalties in 2026.
+
+### MVP Feature Set (3-6 month build)
+
+**Core Module: AI-Powered Discharge Risk Scoring + Automated Follow-Up**
+
+**Feature 1 -- Readmission Risk Prediction at Admission (Week 1-6)**
+- Ingest ADT (Admit/Discharge/Transfer) feeds via HL7v2 (not FHIR -- most hospitals still use HL7v2 for ADT)
+- Score every admitted patient using clinical + claims + SDOH data for 30-day readmission risk
+- Surface high-risk patients to case managers in a dashboard (or embed in EHR via SMART on FHIR)
+
+**Feature 2 -- Automated Discharge Checklist + Task Tracking (Week 4-10)**
+- Condition-specific discharge checklists (heart failure, pneumonia, COPD, hip/knee replacement -- the HRRP conditions)
+- Task assignment and tracking for case managers, social workers, pharmacy
+- Automated alerts for incomplete tasks (e.g., follow-up appointment not scheduled, medication reconciliation pending)
+
+**Feature 3 -- Post-Discharge Patient Engagement (Week 8-14)**
+- Automated SMS/voice outreach at Day 1, 3, 7, 14, 30 post-discharge
+- Symptom triage via conversational AI (patient texts symptoms, AI triages to nurse if concerning)
+- Multi-language support and reading-level adaptation
+- Escalation alerts to care team when patients report red flags
+
+**Feature 4 -- TCM Billing Capture (Week 10-16)**
+- Track Medicare Transitional Care Management (TCM) billing requirements (contact within 2 business days, face-to-face visit within 7-14 days)
+- Auto-generate documentation for CPT 99495/99496 billing
+- This creates immediate, measurable revenue for the hospital -- critical for the ROI story
+
+### What to Leave Out of MVP
+- Post-acute provider referral matching (CarePort's moat -- do not compete here initially)
+- Full EHR replacement modules (too complex, too long sales cycle)
+- Inpatient operational optimization / length of stay (Qventus's territory)
+- Wearable device integration (nice-to-have, not MVP)
+
+### Go-to-Market Strategy
+1. **Pilot Pricing**: Offer a 90-day free pilot to 2-3 hospitals currently paying HRRP penalties. Target hospitals in TEAM model CBSAs where the financial pressure is highest.
+2. **Integration**: Start with HL7v2 ADT feed integration (simpler than full EHR integration). Add Epic/Cerner SMART on FHIR embedding in Phase 2.
+3. **Prove ROI fast**: Track readmission rate reduction and TCM billing revenue captured during pilot. If you can show $200K+ annual savings vs. a $50-100K annual contract, the math sells itself.
+4. **Land and expand**: Start on 1-2 units (heart failure, orthopedics) and expand hospital-wide after proving results.
+5. **Champion**: Get a Case Management Director or VP of Quality as your internal champion. They feel the pain daily.
+
+### Differentiation vs. Incumbents
+- **vs. CarePort/WellSky**: You are AI-native and focused on the discharge-to-home arc; they are a referral network
+- **vs. Qventus**: You are focused on post-discharge outcomes + patient engagement; they optimize inpatient operations
+- **vs. CipherHealth**: You include risk prediction + task automation, not just outbound calls
+- **vs. Casera**: You have the patient engagement layer they lack; they have the inpatient workflow agent you can add later
+- **Price**: Undercut enterprise players (aim for $3-8 per discharge vs. enterprise contracts that can run $500K+/year)
+
+### Key Metrics to Track for First Customer
+- 30-day all-cause readmission rate (target: 15-20% reduction)
+- TCM billing capture rate (target: 2-3x increase)
+- Patient contact rate within 48 hours of discharge (target: >90%)
+- Case manager time savings (target: 2+ hours/day)
+- Length of stay reduction (secondary metric)
+
+---
+
+## Sources
+
+- [Charted: More Hospitals to Face Readmission Penalties in 2026 (Advisory Board)](https://www.advisory.com/daily-briefing/2025/09/23/readmission-penalties)
+- [CMS: More Hospitals to Face Higher Readmission Penalties in 2026 (Becker's)](https://www.beckershospitalreview.com/finance/cms-more-hospitals-to-face-higher-readmission-penalties-in-2026/)
+- [Hospitals to Face More Readmissions Penalties in 2026 (Safety Net Alliance)](https://safetynetalliance.org/hospitals-to-face-more-readmissions-penalties-in-2026/)
+- [CMS Release Hospital Readmission Penalties FY 2026 (Modern Healthcare)](https://www.modernhealthcare.com/providers/mh-cms-hospital-readmission-penalties-2026/)
+- [Qventus Raises $105M at $400M+ Valuation (TechCrunch)](https://techcrunch.com/2025/01/13/more-money-comes-to-ai-healthcare-qventus-nabs-105m-at-a-400m-valuation/)
+- [Qventus Series D (Fierce Healthcare)](https://www.fiercehealthcare.com/finance/qventus-raises-105m-series-d-new-level-resonance-decade-old-company)
+- [Qventus Snags $105M (MedCity News)](https://medcitynews.com/2025/01/healthcare-ai-investment/)
+- [Seattle Startup Casera Emerges from PSL (GeekWire)](https://www.geekwire.com/2025/seattle-startup-casera-emerges-from-psl-to-help-hospitals-clear-bottlenecks-with-help-from-ai/)
+- [AI Eases the Peril of Transitions in Hospital Care (Medscape)](https://www.medscape.com/viewarticle/ai-eases-peril-transitions-hospital-care-2025a1000he5)
+- [Health IT in 2026: Care Transitions to AI (Archyde)](https://www.archyde.com/health-it-in-2026-from-care-transitions-to-ai-telehealth-and-patient-centered-innovations/)
+- [How AI Will Redefine Continuous Care By 2026 (Healthcare Business Today)](https://www.healthcarebusinesstoday.com/ai-continuous-care-healthcare-2026/)
+- [CMS TEAM Model: Mandatory Episode-Based Payment (Epstein Becker Green)](https://www.ebglaw.com/insights/publications/cms-issues-mandatory-team-model-for-acute-care-hospitals-to-improve-episode-based-alternative-payments-and-advance-accountable-care-relationships/)
+- [Mandatory Medicare Bundled Payment and the Future of Hospital Reimbursement (AJMC)](https://www.ajmc.com/view/mandatory-medicare-bundled-payment-and-the-future-of-hospital-reimbursement)
+- [2026 CMS Innovation Center Outlook (ATI Advisory)](https://atiadvisory.com/resources/2026-cms-innovation-center-outlook/)
+- [Next Generation of Medicare Bundled Payments: TEAM (Milliman)](https://www.milliman.com/en/insight/next-generation-medicare-bundled-payments-considerations-team)
+- [Potential End of ACO REACH (Healthcare Brew)](https://www.healthcare-brew.com/stories/2025/09/22/potential-end-aco-reach-question-mark-value-based-care)
+- [Reducing Hospital Readmissions (StatPearls/NCBI)](https://www.ncbi.nlm.nih.gov/books/NBK606114/)
+- [Reducing Readmissions in the Safety Net Through AI and Automation (AJMC)](https://www.ajmc.com/view/reducing-readmissions-in-the-safety-net-through-ai-and-automation)
+- [Hospital Discharge Planning Software (ThoroughCare)](https://www.thoroughcare.net/hospital-discharge-planning)
+- [Discharge Planning Software (Aidin)](https://www.myaidin.com/platform/discharge-planning/)
+- [VytlOne: Readmission Reduction One Patient at a Time](https://www.proxsysrx.com/2024/11/05/a-program-for-achieving-readmission-reduction-one-patient-at-a-time/)
+- [Hospital Readmissions Reduction Program (HRRP) (NEJM Catalyst)](https://catalyst.nejm.org/doi/full/10.1056/CAT.18.0194)
+- [Agentic AI in Care Transitions and Reducing Readmissions (Simbo AI)](https://www.simbo.ai/blog/the-role-of-agentic-ai-in-enhancing-care-transitions-and-reducing-patient-readmissions-through-automated-coordination-2781009/)
+- [How AI Can Predict, Automate Hospital Discharge (TechTarget)](https://www.techtarget.com/healthtechanalytics/feature/How-can-AI-help-predict-automate-hospital-discharge)
+- [Leave as Fast as You Can: Using Generative AI for Discharge Reports (MDPI)](https://www.mdpi.com/2073-431X/14/6/210)

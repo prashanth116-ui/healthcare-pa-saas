@@ -1,0 +1,137 @@
+All three are done. Here's the full analysis:
+
+---
+
+# Deep Dive 2: Prior Authorization Automation
+
+## Competitive Landscape
+
+| Tier | Company | Focus | Funding | Status |
+|------|---------|-------|---------|--------|
+| **Dominant** | CoverMyMeds (McKesson) | Medication ePA network | N/A | 43M PAs/year, every major payer |
+| | Waystar | Provider-side RCM + PA | Public | 85% auto-approval rate |
+| | Availity | Payer-provider connectivity | Acquired Olive AI PA assets | Multi-payer portal |
+| **AI-native** | Cohere Health | Payer-side UM/PA | $106M+ | 660K+ providers, 12M+ PAs/year |
+| | Infinitus Health | AI voice agents for PA calls | $51.5M (a16z) | 150K providers, Fast Company Most Innovative 2025 |
+| | Rhyme | Provider-payer PA bridge | $58.8M | 300+ health plans, 4M+ auth cases/year |
+| | Silna Health | PA + eligibility | $27M Series A | 50K+ patients served |
+| | Develop Health | GenAI medication PA | $17.6M Series A | EHR-integrated |
+| **Cautionary** | Olive AI | Tried to do everything | Was $4B valuation | **Died.** Assets sold to Waystar + Humata |
+
+## The Regulatory Catalyst (This Is Huge)
+
+**CMS-0057-F Final Rule** creates a forced buying wave:
+
+| Deadline | Requirement |
+|----------|-------------|
+| **Jan 2026** | Payers must respond within 72 hours (urgent) / 7 days (standard) + public reporting |
+| **Jan 2027** | Payers must implement **FHIR-based Prior Auth API** (Da Vinci PAS v2.1.0) |
+
+This applies to Medicare Advantage, Medicaid managed care, ACA exchange plans. Every payer must modernize.
+
+## The Gaps
+
+1. **Small practices underserved** — enterprise solutions are too expensive for 1-10 physician practices
+2. **45-59% of PAs still submitted by phone/fax** — only 26% of physicians have EHR-based ePA
+3. **Cross-payer fragmentation** — every payer has different forms, portals, rules
+4. **Appeals automation is a blue ocean** — nobody automates the denial/appeal process well
+5. **Specialty-specific intelligence missing** — oncology PA ≠ cardiology PA
+
+## The Numbers
+
+- **39 PAs per physician per week**, consuming **13 hours of staff time**
+- **$35 billion/year** spent on PA administration
+- **25% of physicians** report PA has led to a **serious adverse event**
+- **88% of pharmacists** say PA delays treatment
+
+## MVP Scope (3-6 months, 2-3 engineers)
+
+| Feature | What It Does |
+|---------|-------------|
+| Payer rules engine | Database of PA requirements by payer + CPT code — eliminates "do I need PA?" guesswork |
+| Smart form auto-fill | Pull patient data via FHIR to pre-populate forms (20 min → 2-3 min) |
+| Multi-payer portal submission | RPA/API submission to top 10-15 payers (covers 80% of volume) |
+| Status dashboard + alerts | Track all pending PAs in one view |
+| AI appeal letter drafting | Auto-generate clinical appeal using patient records + guideline citations |
+
+**Target**: Mid-size specialty practices (5-20 physicians) in ortho, oncology, cardiology
+**Pricing**: $5-15/PA transaction or $500-2K/month SaaS
+**Market**: $3.1B → $16.1B by 2033 (19% CAGR)
+
+---
+
+# Deep Dive 3: Care Transitions / Hospital Discharge
+
+## Competitive Landscape
+
+| Tier | Company | Focus | Funding | Status |
+|------|---------|-------|---------|--------|
+| **Dominant** | CarePort (WellSky) | Post-acute referral network | PE-backed | 2,500 hospitals, 130K providers, 54M referrals/year |
+| **AI leader** | Qventus | AI discharge timing/operations | $105M Series D (Jan 2025) | $400M+ valuation, 115+ hospitals |
+| **Patient engagement** | CipherHealth | Post-discharge follow-up | Established | Automated outbound calls/texts |
+| | Memora Health | SMS-based patient engagement | $80.6M total | **Acquired by Commure (Dec 2024)** |
+| **Post-acute** | Olio Health | Cross-setting coordination | $11M Series B | Growing |
+| | Post Acute Analytics | Analytics-driven post-acute | $43M (Humana, Warburg) | Analytics focus |
+| **Early AI** | Casera | AI case manager agent | $1M seed (Dec 2025) | Very early, interesting approach |
+| | Vital | AI discharge summaries | Early | Patient-friendly documents |
+
+## Regulatory Tailwinds (Massive)
+
+**HRRP Penalties Increasing**: 240 hospitals (8.1%) face 1%+ penalties in FY2026 — first increase in 5 years. Max penalty: 3% of all Medicare payments.
+
+**CMS TEAM Model (Jan 2026)**: Mandatory 5-year bundled payment program across 188 geographic areas. Hospitals are financially responsible for **30-day post-discharge costs**. This is the single biggest tailwind — poor care transitions now directly hit hospital revenue.
+
+**FY2027 expansion**: CMS begins including Medicare Advantage patients in readmission evaluations, dramatically expanding the penalty denominator.
+
+## The Gaps
+
+1. **No AI-native end-to-end platform** — Qventus does inpatient ops, CipherHealth does follow-up calls, CarePort does referrals... nobody does all three
+2. **Safety-net hospitals underserved** — highest penalties, lowest budgets, can't afford CarePort/Qventus
+3. **Social determinants ignored** — SDOH is the #1 readmission driver but no platform addresses it at discharge
+4. **Interoperability still broken** — 84% of hospitals using FHIR still struggle with data exchange
+5. **Case managers doing manual busywork** — chasing prior auths, following up on referrals, ensuring task completion (automatable with AI agents)
+
+## The Numbers
+
+- **$52.4 billion/year** in readmission costs, **$25-45B avoidable**
+- **3.8M readmissions/year** at $15,200 average cost
+- Average penalized hospital faces **$760K+/year** in readmission costs
+
+## MVP Scope (3-6 months, 2-3 engineers)
+
+| Feature | Timeline |
+|---------|----------|
+| Readmission risk scoring at admission (via HL7v2 ADT feed) | 6 weeks |
+| Condition-specific discharge checklists + task tracking | 6 weeks |
+| Automated post-discharge SMS/voice outreach (Day 1, 3, 7, 14, 30) | 6 weeks |
+| TCM billing capture (CPT 99495/99496 — immediate revenue) | 6 weeks |
+
+**Target**: Community hospitals (150-400 beds) paying HRRP penalties
+**Pricing**: $3-8/discharge (undercut enterprise at $500K+/year)
+**Go-to-market**: 90-day free pilot on 1-2 units, prove readmission reduction + TCM billing revenue
+
+---
+
+# Head-to-Head Comparison
+
+| Factor | Prior Auth | Care Transitions | Specialist Referral |
+|--------|-----------|-----------------|-------------------|
+| **Market size** | $3.1B → $16.1B | $25-45B avoidable | $16B → $28B |
+| **Regulatory tailwind** | CMS 2026/2027 mandates | HRRP + TEAM model | Weak |
+| **Competition** | High (Cohere, Infinitus, Rhyme) | Medium (CarePort dominant but beatable) | Medium-Low (fragmented) |
+| **MVP build time** | 3-6 months | 3-6 months | 3-5 months |
+| **Sales cycle** | 1-3 months (practices) | 12-18 months (hospitals) | 6-12 months (health systems) |
+| **Time to revenue** | Fast (per-PA pricing) | Slow (hospital pilots) | Medium |
+| **Buyer** | Practice managers | CMO/VP Quality | Care coordination director |
+| **Olive AI lesson** | Cautionary tale | Cautionary tale | N/A |
+| **Moat potential** | Payer rules database | Outcomes data | Network effects |
+
+**My updated recommendation:**
+
+1. **Prior Auth** — fastest to revenue, massive regulatory tailwind, clear buyer pain. The CMS 2027 FHIR mandate creates a once-in-a-decade window. Target specialty practices that CoverMyMeds doesn't serve (medical/surgical PA, not medication).
+
+2. **Care Transitions** — biggest market and strongest regulatory pressure (TEAM model is mandatory), but hospital sales cycles are brutal (12-18 months). TCM billing capture is the wedge that creates immediate ROI.
+
+3. **Specialist Referral** — lowest competition and easiest build, but weakest regulatory tailwind. Best if you want a quicker, less capital-intensive path.
+
+Which one speaks to you?

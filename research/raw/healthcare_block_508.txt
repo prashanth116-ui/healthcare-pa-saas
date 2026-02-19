@@ -1,0 +1,213 @@
+Perfect! Now I have all the information I need. Let me compile the comprehensive findings.
+
+## Search Results Summary
+
+Based on my thorough search of the codebase, here are all findings related to FVG alerts and ICT sweep strategies:
+
+---
+
+### **Two Main Project Locations Found**
+
+1. **C:\Users\vkudu\claude-projects\tradovate-futures-bot** (Original)
+2. **C:\Users\vkudu\claude-projects\trading-strategies** (New monorepo - recent migration)
+
+---
+
+### **ICT Sweep Strategy (FVG Alert Related)**
+
+#### Location: C:\Users\vkudu\claude-projects\tradovate-futures-bot
+
+**Strategy Files:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\strategies\ict_sweep\strategy.py** (29KB, modified Feb 17)
+  - Core ICT Liquidity Sweep Strategy implementation
+  - Entry logic: Sweep → Displacement → FVG Formation → FVG Mitigation → LTF MSS Confirmation
+  - Supports configurable R-targets, loss cooldown, debug mode
+
+**Configuration:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\config\strategies\ict_sweep.yaml** (2.9KB, modified Feb 17)
+  - Supports ES, NQ, MES, MNQ, SPY, QQQ
+  - Configurable timeframes (HTF: 5m, LTF: 1m)
+  - Liquidity detection, sweep detection, displacement, FVG, MSS settings
+  - Risk management: max 5 trades/day, max 2 losses/day
+  - R-targets: T1=3R, Trail=6R
+
+**Runners:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\run_ict_sweep.py** (34KB, modified Feb 17)
+  - Backtest runner with support for ES, NQ, MES, MNQ, SPY, QQQ
+  - Configurable contracts and R-targets via CLI
+  - Usage: `python -m runners.run_ict_sweep ES 14`
+
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\scan_ict_sweep.py** (Multiple hundred lines)
+  - **Live Scanner** - continuously monitors symbols for sweep setups
+  - Sends **Telegram alerts** when setups detected
+  - Supports 15m and 1h timeframes, multiple symbols
+  - Usage: `python -m runners.scan_ict_sweep --symbols ES NQ SPY QQQ`
+
+**Plotting:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\plot_ict_sweep.py** (18KB, modified Feb 17)
+  - Visualizes ICT Sweep trades
+  - Usage: `python -m runners.plot_ict_sweep ES` or with specific dates
+
+---
+
+### **ICT OTE Strategy (FVG Alert Related)**
+
+#### Location: C:\Users\vkudu\claude-projects\tradovate-futures-bot
+
+**Strategy Files:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\strategies\ict_ote\strategy.py** (31KB, modified Feb 18)
+  - ICT Optimal Trade Entry with Fibonacci zones
+  - Entry logic: Impulse Leg → OTE Zone (62-79% Fib) → FVG Confluence → Retracement → Rejection
+  - MMXM enhancements: Premium/Discount zones, Dealing Range, MMXM Phase Tracker, SMT Divergence
+  - Configurable R-targets
+
+**Configuration:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\config\strategies\ict_ote.yaml** (3.7KB, modified Feb 17)
+  - Fibonacci OTE zone settings
+  - FVG confluence optional
+  - MMXM phase tracking
+  - SMT divergence for correlated symbols
+
+**Runners:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\run_ict_ote.py** (24KB, modified Feb 18)
+  - Backtest runner
+  - Usage: `python -m runners.run_ict_ote ES 14`
+
+**Plotting:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\plot_ict_ote.py** (18KB, modified Feb 17)
+  - Visualizes ICT OTE trades with MMXM phase backgrounds
+
+---
+
+### **Alert/Notification System**
+
+#### Location 1: C:\Users\vkudu\claude-projects\tradovate-futures-bot\alerts
+
+**Webhook Server:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\alerts\webhook_server.py** (8KB)
+  - V9 Strategy Webhook Server for TradingView Alerts
+  - Receives alerts and sends notifications via:
+    - Telegram (recommended)
+    - Discord
+    - Pushover
+  - Flask app with endpoints:
+    - `POST /webhook` - receive TradingView alerts
+    - `GET /health` - check server status
+    - `GET /test` - send test notification
+  - Uses ngrok for public HTTPS exposure
+
+**Setup Guide:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\alerts\SETUP_GUIDE.md** (3.6KB)
+  - Complete TradingView webhook setup instructions
+  - Telegram bot configuration steps
+  - Deployment options (local, cloud, VPS)
+
+**Configuration Template:**
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\alerts\.env.example** (730B)
+  - Environment variable template for Telegram, Discord, Pushover
+
+#### Location 2: C:\Users\vkudu\claude-projects\trading-strategies\notifications
+
+- **C:\Users\vkudu\claude-projects\trading-strategies\notifications\webhook_server.py** (8KB)
+  - Same webhook server implementation (copied/migrated)
+
+---
+
+### **Notifier Class for Live Trading**
+
+**Location:** C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\notifier.py (216 lines)
+
+**Features:**
+- `TelegramNotifier` class with methods:
+  - `notify_entry()` - trade entry alerts
+  - `notify_exit()` - trade exit alerts with P/L
+  - `notify_daily_summary()` - end-of-day stats
+  - `notify_error()` - error notifications
+  - `notify_status()` - status updates
+- `DiscordNotifier` class for Discord webhook
+- Global notifier instance management
+- Integrated into live trading runners
+
+**Usage:**
+```python
+from runners.notifier import notify_entry, notify_exit
+notify_entry("ES", "LONG", "CREATION", 6950.25, 6945.00, 3, 5.25)
+```
+
+---
+
+### **Live Trading Runners with Alerts**
+
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\run_live.py**
+  - Combined live trader for futures + equities with Telegram integration
+
+- **C:\Users\vkudu\claude-projects\tradovate-futures-bot\runners\run_signals_live.py**
+  - Monitors symbols for trade signals using FVG strategy
+  - Sends alerts when signals generated
+
+---
+
+### **Removed Code (Historical)**
+
+From git commit `6dd085c` (Feb 16, 2026), the following **deprecated alert system** was removed:
+- `runners/compare_ote_zones.py`
+- `runners/compare_stop_loss.py`
+- `runners/plot_sweep_ote.py`
+- `runners/run_sweep_ote_backtest.py`
+- `strategies/ict_sweep_ote/` directory including:
+  - `alerts.py` (302 lines - custom alert system)
+  - `broker_adapter.py` (585 lines)
+  - `config.py` (265 lines)
+  - `detectors.py` (1085 lines)
+  - `risk_manager.py` (287 lines)
+  - `signals.py` (750 lines)
+  - `strategy.py` (607 lines)
+  - `tests.py` (691 lines)
+
+**Reason:** Never backtested or integrated into live trading; cleaned up dead code.
+
+---
+
+### **New Monorepo Structure**
+
+**Location:** C:\Users\vkudu\claude-projects\trading-strategies
+
+Recent migration (Feb 17-18, 2026) consolidating:
+- V10 Quad Entry (production)
+- ICT Sweep strategy (backtesting)
+- ICT OTE strategy (new)
+- HTF Swing strategy
+
+**Strategies Directory:**
+- C:\Users\vkudu\claude-projects\trading-strategies\strategies\ict_sweep\
+- C:\Users\vkudu\claude-projects\trading-strategies\strategies\ict_ote\
+- C:\Users\vkudu\claude-projects\trading-strategies\strategies\v10_quad_entry\
+- C:\Users\vkudu\claude-projects\trading-strategies\strategies\htf_swing\
+
+**Project Documentation:**
+- C:\Users\vkudu\claude-projects\trading-strategies\CLAUDE.md
+
+---
+
+### **Key Findings Summary**
+
+| Item | Location | Status |
+|------|----------|--------|
+| **ICT Sweep Strategy** | `strategies/ict_sweep/strategy.py` | Active (V1, backtesting) |
+| **ICT OTE Strategy** | `strategies/ict_ote/strategy.py` | Active (V1, new) |
+| **Sweep Scanner (Alerts)** | `runners/scan_ict_sweep.py` | Active (Telegram alerts) |
+| **Webhook Server** | `alerts/webhook_server.py` | Active (TradingView integration) |
+| **Notifier System** | `runners/notifier.py` | Active (trade alerts) |
+| **Old Alert System** | `strategies/ict_sweep_ote/alerts.py` | Removed (deprecated) |
+| **New Monorepo** | `trading-strategies/` | Active (migration in progress) |
+
+---
+
+### **No Separate "ict-fvg-alerts" Project Found**
+
+The search did not reveal a dedicated project called "ict-fvg-alerts" or "ict_fvg_alert". Instead, alert functionality is:
+1. **Integrated** into the scanner runners (`scan_ict_sweep.py`)
+2. **Centralized** in the webhook server (`alerts/webhook_server.py`)
+3. **Abstracted** into the notifier class (`runners/notifier.py`)
+
+All files are part of the main trading bot projects mentioned above.

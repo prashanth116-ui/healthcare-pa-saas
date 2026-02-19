@@ -1,0 +1,46 @@
+Smart. All three share common infrastructure, so you don't have to commit yet. Here's how to move forward on all three simultaneously:
+
+## Parallel Track Plan
+
+### Track 1: Customer Validation (1-2 weeks)
+Talk to real buyers before writing a line of code.
+
+| Opportunity | Who to Talk To | What to Ask |
+|------------|---------------|-------------|
+| Prior Auth | Practice managers at specialty clinics (ortho, cardiology) | "Walk me through your last prior auth. How long? What tools?" |
+| Care Transitions | Case management directors at community hospitals | "How do you track patients post-discharge? What breaks?" |
+| Specialist Referral | Care coordination leads at health systems | "How do referrals flow? Where do they get lost?" |
+
+**Goal**: 5 conversations per track (15 total). The one where people say "when can I buy this?" wins.
+
+### Track 2: Shared Technical Foundation
+All 3 need the same base:
+
+| Component | Applies To | Build Once |
+|-----------|-----------|------------|
+| HIPAA-compliant infra (AWS/Azure) | All 3 | Yes |
+| FHIR R4 client library | All 3 | Yes |
+| HL7v2 ADT feed parser | Care Transitions, Referral | Yes |
+| AI document processing (fax/PDF → structured) | All 3 | Yes |
+| Payer integration layer (portals/APIs) | Prior Auth, Referral | Yes |
+| Patient SMS/comms (Twilio + HIPAA BAA) | All 3 | Yes |
+| Auth + RBAC + audit logging | All 3 | Yes |
+
+You could start building this shared platform now and pivot the application layer based on what customer validation reveals.
+
+### Track 3: Go/No-Go Criteria
+
+Set clear criteria to narrow from 3 to 1 within 30 days:
+
+| Signal | Prior Auth | Care Transitions | Specialist Referral |
+|--------|-----------|-----------------|-------------------|
+| "Shut up and take my money" in validation calls | Go | Go | Go |
+| Buyer says "we already have something" | No-go | No-go | No-go |
+| Can get a paid pilot within 60 days | Go | Unlikely (long sales) | Maybe |
+| Regulatory deadline creates urgency | Yes (2027) | Yes (TEAM model) | No |
+| Can build MVP solo/small team | Yes | Stretch | Yes |
+
+Want me to:
+1. **Draft the customer interview scripts** for all 3 tracks?
+2. **Architect the shared technical foundation** (tech stack, repo structure, infrastructure)?
+3. **Build a financial model** (revenue projections, unit economics for each)?

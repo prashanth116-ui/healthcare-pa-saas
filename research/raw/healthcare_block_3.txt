@@ -1,0 +1,23 @@
+Here's my analysis across the key dimensions that matter for picking a winner:
+
+| # | Pain Point | Market | Regulatory | Tech Complexity | Competition | Time to Revenue | Score |
+|---|-----------|--------|------------|----------------|-------------|-----------------|-------|
+| 1 | Prior Auth Automation | $75-100B | Medium | Medium | High | 6-12 mo | **A-** |
+| 2 | Mental Health Matching | $15-20B | High | Low-Med | Very High | 3-6 mo | **B** |
+| 3 | Chronic Disease RPM | $50-60B | Med-High | High (hardware) | High | 12-18 mo | **B-** |
+| 4 | Care Transitions | $65-75B | Medium | Medium | Medium | 6-12 mo | **A** |
+| 5 | Rx Price Transparency | $100B | Low-Med | Low | High | 3-6 mo | **B+** |
+| 6 | Specialist Referral | $50-70B | Low-Med | Medium | Medium | 6-9 mo | **A** |
+| 7 | Medical Billing | $250-350B | Medium | Medium | Very High | 6-12 mo | **B+** |
+
+**My top 3 picks for you:**
+
+**1. Care Transitions (#4)** — Sweet spot of large market, medium competition, clear ROI (hospitals pay to avoid readmission penalties), no device/FDA risk. Hospitals are desperate and already budget for this.
+
+**2. Specialist Referral (#6)** — Lowest regulatory burden, fragmented market with no dominant player, transaction-based revenue scales naturally. Every PCP office deals with this daily.
+
+**3. Prior Auth Automation (#1)** — Massive pain, everyone hates it, clear $200-500/provider/month willingness to pay. Competition is high but the market is so big it doesn't matter.
+
+**I'd avoid:** #3 (hardware = capital intensive), #2 (regulatory nightmare + BetterHelp/Talkspace already entrenched), #7 (Waystar, Athena, Change Healthcare dominate).
+
+What resonates? Want me to go deep on any of these — competitive landscape, MVP scope, or go-to-market strategy?

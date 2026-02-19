@@ -1,0 +1,48 @@
+Both still running. I'll share the Specialist Referral findings now and add the other two as they come in.
+
+---
+
+# Deep Dive 1: Specialist Referral & Access
+
+## Competitive Landscape
+
+| Tier | Company | Focus | Funding | Status |
+|------|---------|-------|---------|--------|
+| **Pure-play** | ReferralMD | AI referral + fax intake | Undisclosed | Active |
+| | AristaMD | eConsult + referral | $76.6M (Series C) | $7.4M revenue |
+| | Blockit | Network integrity, leakage reduction | $10-14M | Active |
+| | LeadingReach | Connected referral network (50K+ orgs) | Bootstrapped | Active |
+| | Luma Health | Patient engagement + referral | $156M | Merged w/ Tonic Health (Nov 2025) |
+| **eConsult** | RubiconMD | PCP-to-specialist eConsults | $18M Series C | Acquired by CVS/Oak Street |
+| **Enterprise** | Innovaccer | AI data platform + referral module | $375M+ | Launched AI agents for referrals 2025 |
+| | Kyruus Health | Provider search + scheduling | $196M | Acquired by RevSpring (Oct 2025) |
+| **EHR native** | Epic | 100+ AI features for referral routing | N/A | 34-39% hospital market |
+
+**Key insight: M&A is accelerating** — Kyruus, RubiconMD, Luma Health, Thea Health all acquired in 2021-2025. Consolidation = opportunity for new entrants.
+
+## The Gaps Nobody Has Filled
+
+1. **The "dead zone"** — between referral sent and patient seen is the least-innovated workflow in healthcare
+2. **50% of 100M+ annual referrals never completed** — 55-65% leakage rate
+3. **70% of referrals still arrive by fax** — PCPs send notes 69% of the time, specialists receive them 34%
+4. **No eConsult-to-referral continuity** — eConsult and referral platforms are separate silos
+5. **No closed-loop feedback** — PCPs rarely learn what happened at the specialist visit
+
+## MVP Scope (3-5 months, 2-3 engineers)
+
+| Feature | Timeline |
+|---------|----------|
+| AI fax-to-digital intake (the Trojan horse — meet providers where they are) | 4-6 weeks |
+| Referral tracking dashboard with aging alerts | 4-6 weeks |
+| Provider directory with availability | 3-4 weeks |
+| Patient SMS/email automation + self-scheduling | 2-3 weeks |
+| Closed-loop PCP notification | 2-3 weeks |
+| HIPAA infrastructure | 2-4 weeks |
+
+**Go-to-market**: Pilot with one specialty (ortho, cardio, or GI) at a mid-size health system (5-20 hospitals). Price: $5K-15K/mo pilot, scale to $50K-200K/year.
+
+**Market**: $16B growing to $28B by 2030 (17% CAGR). Under-funded relative to size — most pure-plays raised under $20M.
+
+---
+
+I'll post Care Transitions and Prior Auth as soon as they finish.
